@@ -10,7 +10,7 @@ const Contact = () => {
             type="text"
             placeholder="Enter name"
             required={true}
-            className="border-2 px-2.5 py-1"
+            className="border-2  px-2.5 py-1"
           />
         </div>
         <div className="flex flex-col gap-[5px]">
