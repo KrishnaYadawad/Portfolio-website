@@ -1,14 +1,20 @@
-import Introduction from './components/introduction/Introduction'
-import NavBar from './components/navbar/NavBar'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
- 
-const App = () => {
-  return (
-    <div className="min-h-screen bg-[#F9FAFB] font-[sans-serif]">
-      <NavBar/>
-      <Introduction/>
-    </div>
-  )
-}
+import Layout from './pages/Layout'
+import Introduction from './components/introduction/Introduction'
+import Contact from './components/navbar/Contact'
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <Introduction /> },
+      { path: 'contact', element: <Contact /> },
+    ],
+  },
+])
+
+const App = () => <RouterProvider router={router} />
 
 export default App
