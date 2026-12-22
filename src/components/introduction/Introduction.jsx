@@ -1,9 +1,15 @@
-import { Reveal } from '@awesome-reveal/react'
-import CardIntro from './CardIntro';
+import { Reveal } from "@awesome-reveal/react";
+import CardIntro from "./CardIntro";
+import { LuConstruction } from "react-icons/lu";
 const Introduction = () => {
   return (
-    <div className="mt-16 flex w-full flex-col items-center justify-center gap-10 px-5 sm:mt-20 sm:gap-12 md:px-8 lg:mt-[150px] lg:flex-row lg:gap-[200px] lg:px-0">
-      <div className="w-full max-w-xl text-center lg:w-auto lg:max-w-none lg:text-left">
+    <div className="flex w-full flex-col items-center justify-center px-5 mt-10 sm:gap-12 md:px-8  lg:px-0">
+      <div className="w-full h-8 bg-blue-300 mb-10 flex items-center justify-center gap-2">
+        <LuConstruction size={30} strokeWidth={1.2} />
+        <p style={{fontSize:'24px'}}>Work in Progress...</p>
+      </div>
+
+      <div className="w-full max-w-xl text-center lg:w-auto lg:max-w-none lg:text-left flex gap-40">
         <Reveal from="left" duration={3000}>
           <h1 className="text-2xl font-extralight text-[#111827] sm:text-3xl lg:text-[30px]">
             Hi,
@@ -33,12 +39,12 @@ const Introduction = () => {
             </a>
           </div>
         </Reveal>
-      </div>
-      <div className="w-full max-w-[420px] lg:w-auto lg:max-w-none">
-        <CardIntro />
+        <div className="w-full max-w-[420px] lg:w-auto lg:max-w-none">
+          <CardIntro />
+        </div>
       </div>
     </div>
   );
-}
+};
 
-export default Introduction
+export default Introduction;

@@ -5,6 +5,7 @@ const Layout = () => {
   return (
     <div>
       <NavBar />
+      {/* <BannerConstruction/> */}
       <Outlet />
     </div>
   )
