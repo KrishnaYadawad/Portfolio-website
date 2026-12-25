@@ -12,7 +12,7 @@ const Introduction = () => {
       <div className="w-full max-w-xl mx-auto px-6 sm:px-12 text-center lg:w-auto lg:max-w-none lg:text-left flex flex-col lg:flex-row gap-12 lg:gap-40">
         <Reveal from="left" duration={3000}>
           <h1 className="text-2xl font-extralight text-[var(--text-primary)] sm:text-3xl lg:text-[30px]">
-            Hi,
+            Hi
           </h1>
           <h1 className="mt-1 pt-1 text-4xl font-normal leading-tight text-[var(--accent-color)] sm:text-5xl lg:mt-[5px] lg:pt-[7px] lg:text-[55px]">
             <span className="block">I am</span>
