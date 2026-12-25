@@ -1,7 +1,7 @@
 import { VscJson } from "react-icons/vsc";
 import Krishna from "./Krishna";
 import { useState } from "react";
-import Skill from "./skill";
+import Skills from "./Skills";
 
 const formatValue = (value) =>
   typeof value === "string" ? `"${value}"` : JSON.stringify(value);
@@ -63,7 +63,7 @@ const CardIntro = () => {
       <main className="overflow-x-auto px-3 py-3 font-mono text-xs leading-6 sm:px-5 sm:py-4 sm:text-[13px] w-125 h-55">
         {
           isSelected === "krishna" ? <Krishna formatValue={formatValue} />:
-                                     <Skill formatValue={formatValue} />
+                                     <Skills formatValue={formatValue} />
         }
       </main>
 

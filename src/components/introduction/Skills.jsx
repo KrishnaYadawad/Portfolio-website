@@ -6,7 +6,7 @@ const skills = [
   { key: "Databases", value: "MySQL, Postgres SQL, DBMS Concepts" },
   { key: "Tools", value: "Git and GitHub, VS Code, Postman" },
 ];
-const Skill = ({ formatValue }) => {
+const Skills = ({ formatValue }) => {
   return (
     <div>
       <div className="flex">
@@ -46,4 +46,4 @@ const Skill = ({ formatValue }) => {
   );
 };
 
-export default skill
+export default Skills;
