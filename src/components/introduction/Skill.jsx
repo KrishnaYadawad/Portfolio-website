@@ -46,4 +46,4 @@ const Skill = ({ formatValue }) => {
   );
 };
 
-export default Skill
+export default skill
