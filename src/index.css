@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  color-scheme: light;
+  --page-background: #ffffff;
+  --surface-background: #ffffff;
+  --surface-muted: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: #cbd5e1;
+  --accent-color: #c2410c;
+  --notice-background: #93c5fd;
+  --notice-text: #0f172a; 
+}
+
+:root:has(.app-shell[data-theme="dark"]) {
+  color-scheme: dark;
+  --page-background: #020617;
+  --surface-background: #0f172a;
+  --surface-muted: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --border-color: #475569;
+  --accent-color: #fb923c;
+  --notice-background: #172554;
+  --notice-text: #dbeafe;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  color: var(--text-primary);
+  background-color: var(--page-background);
+  transition: background-color 300ms ease, color 300ms ease;
+}

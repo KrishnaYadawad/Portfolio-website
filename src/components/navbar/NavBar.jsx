@@ -5,8 +5,7 @@ import { VscHome } from "react-icons/vsc";
 import { TbBrandLeetcode } from "react-icons/tb";
 import { FaGithub } from "react-icons/fa";
 
-const NavBar = () => {
-  let [isDark, setDark] = useState(false);
+const NavBar = ({ isDark, onToggleTheme }) => {
   const location = useLocation();
   let [isHoverd, setHoverd] = useState(null);
 
@@ -22,9 +21,9 @@ const NavBar = () => {
     <div>
       <nav className="sticky mt-2 flex h-[60px] w-full items-center justify-center gap-2 px-3 text-base font-normal sm:gap-4 sm:px-5 lg:mt-[10px] lg:gap-[200px] lg:px-0 lg:text-[20px]">
         <span className="hidden w-[300px] shrink-0 lg:block"></span>
-        <div className="flex w-full min-w-0 items-center justify-between rounded-[50px] border border-[rgba(255,255,255,0.75)] bg-[rgba(255,255,255,0.15)] px-3 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-[12px] backdrop-saturate-[180%] sm:w-[75%] sm:px-6 lg:w-[45%] lg:min-w-[340px] lg:px-8">
+        <div className="flex w-full min-w-0 items-center justify-between rounded-[50px] border border-[var(--border-color)] bg-[var(--surface-background)]/80 px-3 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-[12px] backdrop-saturate-[180%] sm:w-[75%] sm:px-6 lg:w-[45%] lg:min-w-[340px] lg:px-8">
           <Link
-            className="bg-transparent text-black no-underline"
+            className="bg-transparent text-[var(--text-primary)] no-underline"
             to="/"
             {...hoverEffect("home")}
           >
@@ -33,7 +32,7 @@ const NavBar = () => {
           <a
             href="https://leetcode.com/u/krishnayadawad2904/"
             target="_blank"
-            className="bg-transparent text-black no-underline"
+            className="bg-transparent text-[var(--text-primary)] no-underline"
             {...hoverEffect("leetcode")}
           >
             <span style={{ display: "flex", alignItems: "center", gap: "2px" }}>
@@ -44,7 +43,7 @@ const NavBar = () => {
           <a
             href="https://github.com/KrishnaYadawad"
             target="_blank"
-            className="bg-transparent text-black no-underline"
+            className="bg-transparent text-[var(--text-primary)] no-underline"
             {...hoverEffect("github")}
           >
             <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
@@ -53,7 +52,7 @@ const NavBar = () => {
             </span>
           </a>
           <Link
-            className="bg-transparent text-black no-underline"
+            className="bg-transparent text-[var(--text-primary)] no-underline"
             to={location.pathname === "/contact" ? "/" : "/contact"}
             {...hoverEffect("contact")}
           >
@@ -61,13 +60,24 @@ const NavBar = () => {
           </Link>
         </div>
         <span className="flex shrink-0 justify-end lg:w-[300px]">
-          <div className="m-2 lg:m-5"
+          <div
+            className="m-2 lg:m-5 cursor-pointer select-none"
             style={{
               display: "flex",
               alignItems: "center",
               gap: "8px",
             }}
-            onClick={() => setDark(!isDark)}
+            onClick={onToggleTheme}
+            role="switch"
+            aria-checked={isDark}
+            aria-label="Toggle dark mode"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onToggleTheme();
+              }
+            }}
           >
             <span
               style={{
@@ -78,17 +88,25 @@ const NavBar = () => {
               }}
             >
               {isDark ? (
-                <IoSunnySharp size={34} className="h-7 w-7 lg:h-[34px] lg:w-[34px]" color="inherit" />
+                <IoSunnySharp
+                  size={34}
+                  className="h-7 w-7 lg:h-[34px] lg:w-[34px]"
+                  color="inherit"
+                />
               ) : (
-                <IoSunnyOutline size={34} className="h-7 w-7 lg:h-[34px] lg:w-[34px]" color="inherit" />
+                <IoSunnyOutline
+                  size={34}
+                  className="h-7 w-7 lg:h-[34px] lg:w-[34px]"
+                  color="inherit"
+                />
               )}
             </span>
-            <p className="hidden text-sm sm:block">{isDark ? "Light" : "Dark"}</p>
+            <p className="hidden text-sm sm:block">
+              {isDark ? "Light" : "Dark"}
+            </p>
           </div>
         </span>
       </nav>
-
-      
     </div>
   );
 };
