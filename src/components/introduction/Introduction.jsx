@@ -14,7 +14,7 @@ const Introduction = () => {
           <div className="w-full min-w-0 lg:flex-1">
           <h1 className="mt-1 pt-1 text-[clamp(2rem,7vw,3.4rem)] font-normal leading-tight text-(--accent-color)">
             <span className="block"><span className="text-[clamp(1.75rem,5vw,2.5rem)] font-extralight text-(--text-primary)">Hi, I am</span></span>
-            <span className="m-0 block p-0 text-[clamp(2.8rem,10vw,4.5rem)]">Krishna R Y</span>
+            <span className="m-0 block p-0 text-[clamp(2.8rem,10vw,4.5rem)]">Krishna R </span>
           </h1>
           <h4 className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-(--text-secondary) sm:gap-x-4 sm:text-base lg:justify-start">
             <span>Python</span>
