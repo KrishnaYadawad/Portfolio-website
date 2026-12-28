@@ -2,6 +2,16 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  animation: cursor-blink 0.8s steps(1, end) infinite;
+}
+
 :root {
   color-scheme: light;
   --page-background: #ffffff;
@@ -54,4 +64,15 @@ body {
   color: var(--text-primary);
   background-color: var(--page-background);
   transition: background-color 300ms ease, color 300ms ease;
+}
+
+.intro-card-shadow {
+  box-shadow: 0 24px 60px rgb(0 0 0 / 55%), 0 0 18px rgb(245 158 11 / 16%);
+}
+
+.app-shell[data-theme="dark"] .intro-card-shadow {
+  box-shadow:
+    0 20px 40px rgb(0 0 0 / 60%),
+    0 0 0 1px rgb(255 255 255 / 18%),
+    0 0 28px 4px rgb(255 255 255 / 24%);
 }

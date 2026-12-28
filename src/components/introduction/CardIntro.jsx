@@ -15,7 +15,7 @@ const CardIntro = () => {
   const [isSelected, setSelected] = useState("krishna");
 
   return (
-    <div className="flex h-fit w-full min-w-0 flex-col overflow-hidden rounded-xl bg-[#0F172A] shadow-lg shadow-slate-900/15">
+    <div className="intro-card-shadow flex h-fit w-full min-w-0 flex-col overflow-hidden rounded-xl bg-[#0F172A]">
       {/* Removed overflow-hidden and border-b from <nav> */}
       <nav className="flex h-9 w-full items-stretch rounded-t-xl bg-[#1E293B]">
         {/* Left dots — border-b keeps the line under the dots */}
