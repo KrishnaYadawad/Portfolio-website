@@ -15,7 +15,7 @@ const CardIntro = () => {
   const [isSelected, setSelected] = useState("krishna");
 
   return (
-    <div className="intro-card-shadow flex h-fit w-full min-w-0 flex-col overflow-hidden rounded-xl bg-[#0F172A]">
+    <div className="intro-card-shadow flex h-69.5 w-full min-w-0 flex-col overflow-hidden rounded-xl bg-[#0F172A] sm:h-78.75">
       {/* Removed overflow-hidden and border-b from <nav> */}
       <nav className="flex h-9 w-full items-stretch rounded-t-xl bg-[#1E293B]">
         {/* Left dots — border-b keeps the line under the dots */}
@@ -60,7 +60,7 @@ const CardIntro = () => {
         </div>
       </nav>
 
-      <main className="min-h-[220px] w-full overflow-x-auto px-2 py-3 font-mono text-[10px] leading-6 sm:min-h-[240px] sm:px-4 sm:py-4 sm:text-[13px]">
+      <main className="min-h-0 w-full flex-1 overflow-x-auto px-2 py-3 font-mono text-[10px] leading-6 sm:px-4 sm:py-4 sm:text-[13px]">
         {
           isSelected === "krishna" ? <Krishna formatValue={formatValue} />:
                                      <Skills formatValue={formatValue} />
