@@ -19,15 +19,14 @@ const NavBar = ({ isDark, onToggleTheme }) => {
   });
   return (
     <div>
-      <nav className="sticky mt-2 flex h-[60px] w-full items-center justify-center gap-2 px-3 text-base font-normal sm:gap-4 sm:px-5 lg:mt-[10px] lg:gap-[200px] lg:px-0 lg:text-[20px]">
-        <span className="hidden w-[300px] shrink-0 lg:block"></span>
-        <div className="flex w-full min-w-0 items-center justify-between rounded-[50px] border border-[var(--border-color)] bg-[var(--surface-background)]/80 px-3 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-[12px] backdrop-saturate-[180%] sm:w-[75%] sm:px-6 lg:w-[45%] lg:min-w-[340px] lg:px-8">
+      <nav className="sticky top-0 z-20 mx-auto mt-2 flex h-[60px] w-full max-w-7xl items-center justify-between gap-2 px-3 text-sm font-normal sm:mt-3 sm:px-6 sm:text-base lg:px-8">
+        <div className="flex min-w-0 flex-1 items-center justify-between rounded-[50px] border border-[var(--border-color)] bg-[var(--surface-background)]/80 px-3 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-[12px] backdrop-saturate-[180%] sm:px-5 lg:mx-auto lg:max-w-[620px] lg:px-8">
           <Link
             className="bg-transparent text-[var(--text-primary)] no-underline"
             to="/"
             {...hoverEffect("home")}
           >
-            <VscHome size={26} />
+              <VscHome className="h-5 w-5 sm:h-[26px] sm:w-[26px]" />
           </Link>
           <a
             href="https://leetcode.com/u/krishnayadawad2904/"
@@ -59,9 +58,9 @@ const NavBar = ({ isDark, onToggleTheme }) => {
             Contact
           </Link>
         </div>
-        <span className="flex shrink-0 justify-end lg:w-[300px]">
+        <span className="flex shrink-0 justify-end">
           <div
-            className="m-2 lg:m-5 cursor-pointer select-none"
+            className="ml-2 cursor-pointer select-none sm:ml-4"
             style={{
               display: "flex",
               alignItems: "center",

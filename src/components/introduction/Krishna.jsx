@@ -17,7 +17,7 @@ const Krishna = ({ formatValue }) => {
       {introData.map(({ key, value }, index) => (
         <div className="flex" key={key}>
           <span className="mr-5 w-4 shrink-0 text-right text-slate-500">
-            {index + 1}
+            {index + 2}
           </span>
           <span className="min-w-0 break-words">
             <span className="text-sky-300">&quot;{key}&quot;</span>

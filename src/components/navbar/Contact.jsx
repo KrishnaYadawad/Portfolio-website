@@ -1,12 +1,13 @@
 
 const Contact = () => {
   return (
-    <div className="mt-8 flex flex-1 w-full items-center justify-center px-4 sm:mt-12 lg:mt-[100px] lg:h-[400px]">
-      <div className="flex h-fit w-full max-w-[400px] flex-col gap-5 rounded-[15px] bg-[var(--surface-background)] p-5 text-[var(--text-primary)] shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:p-[30px]">
-        <h1 style={{ textAlign: "center", fontSize:'30px'}}>Enter your message</h1>
+    <div className="flex w-full flex-1 items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
+      <div className="flex h-fit w-full max-w-[520px] flex-col gap-5 rounded-[15px] bg-[var(--surface-background)] p-5 text-[var(--text-primary)] shadow-[0_8px_30px_rgba(0,0,0,0.08)] sm:p-8">
+        <h1 className="text-center text-2xl sm:text-3xl">Enter your message</h1>
         <div className="flex flex-col gap-[5px]">
           <label htmlFor="name">Name:</label>
-          <input
+            <input
+              id="name"
             type="text"
             placeholder="Enter name"
             required={true}
@@ -15,7 +16,8 @@ const Contact = () => {
         </div>
         <div className="flex flex-col gap-[5px]">
           <label htmlFor="designation">Enter your role:</label>
-          <input
+            <input
+              id="designation"
             type="text"
             placeholder="Ex: SDE-1"
             className="border-2 border-[var(--border-color)] bg-[var(--surface-muted)] px-2.5 py-1 text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]"
@@ -23,8 +25,9 @@ const Contact = () => {
         </div>
         <div className="flex flex-col gap-[5px]">
           <label htmlFor="email">Email</label>
-          <input
-            type="text"
+            <input
+              id="email"
+              type="email"
             placeholder="yourname@gmail.com"
             className="border-2 border-[var(--border-color)] bg-[var(--surface-muted)] px-2.5 py-1 text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]"
           />
@@ -32,6 +35,7 @@ const Contact = () => {
         <div className="flex flex-col gap-[5px]">
           <label htmlFor="desc">Enter Your Message:</label>
           <textarea
+            id="desc"
             type="text"
             placeholder="Enter Message..."
             rows={5}
