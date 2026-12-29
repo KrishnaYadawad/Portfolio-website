@@ -11,7 +11,7 @@
     { "key": "Backend", "value": "FastAPI, Django, REST API" },
     { "key": "Security", "value": "JWT, RBAC, OAuth" },
     { "key": "Frontend", "value": "React JS, HTML5, CSS3, TailwindCSS" },
-    { "key": "Databases", "value": "MySQL, Postgres SQL, DBMS Concepts" },
+    { "key": "Databases", "value": "MySQL, PostgreSQL, DBMS Concepts" },
     { "key": "Tools", "value": "Git, GitHub, VS Code, Postman" }
   ]
 }

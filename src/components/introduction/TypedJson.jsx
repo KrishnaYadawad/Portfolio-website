@@ -29,7 +29,7 @@ const TypedJson = ({ entries, formatValue, indentSize = 2 }) => {
       offset += length;
       return positionedLine;
     });
-  }, [entries, formatValue]);
+  }, [entries, formatValue, indentSize]);
   const totalCharacters = lines.reduce((total, line) => total + line.length, 0);
   const [visibleCharacters, setVisibleCharacters] = useState(0);
 
@@ -64,7 +64,7 @@ const TypedJson = ({ entries, formatValue, indentSize = 2 }) => {
             <span className="mr-5 w-4 shrink-0 text-right text-slate-500">
               {line.number}
             </span>
-            <span className="min-w-0 break-words">
+            <span className="min-w-0 wrap-break-word">
               {line.segments.map((segment, index) => {
                 const text = segment.text.slice(0, remaining);
                 remaining = Math.max(0, remaining - segment.text.length);
@@ -77,7 +77,7 @@ const TypedJson = ({ entries, formatValue, indentSize = 2 }) => {
               {isTypingHere && (
                 <span
                   aria-hidden="true"
-                  className={`ml-px inline-block h-[0.85em] translate-y-[0.08em] border-l border-white ${
+                  className={`ml-px inline-block h-[1.2em] translate-y-[0.3em] border-l-2 border-white ${
                     visibleCharacters === totalCharacters ? "typing-cursor" : ""
                   }`}
                 />

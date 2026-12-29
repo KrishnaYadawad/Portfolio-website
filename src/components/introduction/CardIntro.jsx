@@ -19,7 +19,7 @@ const CardIntro = () => {
   const [responseStatus, setResponseStatus] = useState(null);
 
   return (
-    <div className="intro-card-shadow flex h-69.5 w-full min-w-0 flex-col overflow-hidden rounded-xl bg-[#0F172A] sm:h-78.75">
+    <div className="intro-card-shadow flex h-72 w-full shrink-0 flex-col overflow-hidden rounded-xl bg-[#0F172A] sm:h-80">
       {/* Removed overflow-hidden and border-b from <nav> */}
       <nav className="flex h-9 w-full items-stretch rounded-t-xl bg-[#1E293B]">
         {/* Left dots — border-b keeps the line under the dots */}
@@ -89,7 +89,7 @@ const CardIntro = () => {
         <div className="m-2 flex w-full items-center justify-start">
           {isLoading && (
             <span role="status" aria-live="polite">
-              Loading…
+              Loading Server…
             </span>
           )}
           <span className="ml-2 border border-slate-500/35 px-1.25 py-0.5 rounded-[5px] text-center">

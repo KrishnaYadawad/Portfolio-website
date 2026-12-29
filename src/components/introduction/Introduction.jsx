@@ -61,7 +61,7 @@ const Introduction = () => {
             </a>
           </div>
           </div>
-        <div className="w-full max-w-[420px] lg:w-[min(46%,420px)] lg:shrink-0">
+        <div className="w-full max-w-105 lg:w-[min(46%,420px)] lg:shrink-0">
           <CardIntro />
         </div>
       </div>
