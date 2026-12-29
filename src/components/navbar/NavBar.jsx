@@ -26,7 +26,7 @@ const NavBar = ({ isDark, onToggleTheme }) => {
             to="/"
             {...hoverEffect("home")}
           >
-              <VscHome className="h-5 w-5 sm:h-[26px] sm:w-[26px]" />
+            <VscHome className="h-5 w-5 sm:h-[26px] sm:w-[26px]" />
           </Link>
           <a
             href="https://leetcode.com/u/krishnayadawad2904/"
@@ -83,7 +83,7 @@ const NavBar = ({ isDark, onToggleTheme }) => {
                 display: "inline-flex",
                 transform: `rotate(${isDark ? 180 : 0}deg)`,
                 transition: "transform 1.3s ease, color 1.3s ease",
-                color: isDark ? "gold" : "#333",
+                color: isDark ? "#d97706" : "#333",
               }}
             >
               {isDark ? (
