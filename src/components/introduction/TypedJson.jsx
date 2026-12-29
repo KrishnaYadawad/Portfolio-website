@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 
-const TypedJson = ({ entries, formatValue }) => {
+const TypedJson = ({ entries, formatValue, indentSize = 2 }) => {
   const lines = useMemo(() => {
     const unpositioned = [
       { number: 1, segments: [{ text: "{", className: "text-slate-400" }] },
       ...entries.map(({ key, value }, index) => ({
         number: index + 2,
         segments: [
-          { text: "  ", className: "text-slate-300" },
+          { text: " ".repeat(indentSize), className: "text-slate-300" },
           { text: `"${key}"`, className: "text-sky-300" },
           { text: ": ", className: "text-slate-300" },
           {

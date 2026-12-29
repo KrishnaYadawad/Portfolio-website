@@ -11,8 +11,12 @@ const tabs = [
   { id: "skills", label: "skills.json" },
 ];
 
+
 const CardIntro = () => {
   const [isSelected, setSelected] = useState("krishna");
+  const [isLoading, setLoading] = useState(false);
+  const [time, setTime] = useState(null);
+  const [responseStatus, setResponseStatus] = useState(null);
 
   return (
     <div className="intro-card-shadow flex h-69.5 w-full min-w-0 flex-col overflow-hidden rounded-xl bg-[#0F172A] sm:h-78.75">
@@ -60,15 +64,46 @@ const CardIntro = () => {
         </div>
       </nav>
 
-      <main className="min-h-0 w-full flex-1 overflow-x-auto px-2 py-3 font-mono text-[10px] leading-6 sm:px-4 sm:py-4 sm:text-[13px]">
-        {
-          isSelected === "krishna" ? <Krishna formatValue={formatValue} />:
-                                     <Skills formatValue={formatValue} />
-        }
+      <main
+        aria-busy={isLoading}
+        className="min-h-0 w-full flex-1 overflow-x-auto px-2 py-3 font-mono text-[10px] leading-6 sm:px-4 sm:py-4 sm:text-[13px]"
+      >
+        {isSelected === "krishna" ? (
+          <Krishna
+            formatValue={formatValue}
+            onLoadingChange={setLoading}
+            onStatusChange={setResponseStatus}
+            loadTime={setTime}
+          />
+        ) : (
+          <Skills
+            formatValue={formatValue}
+            onLoadingChange={setLoading}
+            onStatusChange={setResponseStatus}
+            loadTime={setTime}
+          />
+        )}
       </main>
 
-      <footer className="flex h-6 w-full items-center justify-end gap-2 rounded-b-xl bg-[#1E293B] text-[10px] font-bold text-slate-500 sm:text-xs">
-        <span>UTF-8</span>
+      <footer className="flex h-8 w-full items-center justify-end gap-2 rounded-b-xl bg-[#1E293B] text-[10px] font-bold text-slate-500 sm:text-xs">
+        <div className="m-2 flex w-full items-center justify-start">
+          {isLoading && (
+            <span role="status" aria-live="polite">
+              Loading…
+            </span>
+          )}
+          <span className="ml-2 border border-slate-500/35 px-1.25 py-0.5 rounded-[5px] text-center">
+            {responseStatus?.code != null
+              ? `HTTP ${responseStatus.code}${responseStatus.text ? ` ${responseStatus.text}` : ""}`
+              : (responseStatus?.text ?? "HTTP —")}
+          </span>
+          {time !== null && (
+            <span className="ml-2  border border-slate-400/20 px-1.25 py-0.5 rounded-[5px] text-center bg-slate-400/10 text-slate-400">
+              {time} ms
+            </span>
+          )}
+        </div>
+        <span className="w-12">UTF-8</span>
         <span aria-hidden="true">·</span>
         <span className="mr-2">JSON</span>
       </footer>
